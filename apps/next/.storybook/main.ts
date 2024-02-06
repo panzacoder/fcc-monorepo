@@ -42,7 +42,9 @@ const config: StorybookConfig = {
       options: {
         projectRoot,
         modulesToTranspile: [
+          '@expo/vector-icons',
           'app', // this is my local monorepo package
+          'expo',
           'react-native',
           'react-native-web',
           'solito',
@@ -54,6 +56,7 @@ const config: StorybookConfig = {
         ],
         babelPlugins: [
           'react-native-reanimated/plugin',
+          'babel-plugin-expo-vector-icon-storybook',
           [
             '@babel/plugin-transform-react-jsx',
             {
