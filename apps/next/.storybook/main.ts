@@ -42,15 +42,15 @@ const config: StorybookConfig = {
       options: {
         projectRoot,
         modulesToTranspile: [
-          'app', // this is my local monorepo package
-          'react-native',
-          'react-native-web',
-          'solito',
+          'app',
           'moti',
-          'react-native-reanimated',
-          'react-native-css-interop',
           'nativewind',
-          'react-native-gesture-handler'
+          'react-native',
+          'react-native-css-interop',
+          'react-native-gesture-handler',
+          'react-native-reanimated',
+          'react-native-web',
+          'solito'
         ],
         babelPlugins: [
           'react-native-reanimated/plugin',
