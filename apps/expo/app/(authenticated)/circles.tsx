@@ -493,7 +493,7 @@ export default function CirclesTab(formData: Schema) {
                     className=""
                     title={'Go To Circle'}
                     trailingIcon="arrow-right"
-                    onPress={() => {}}
+                    onPress={() => { }}
                   />
                 </View>
               </View>
