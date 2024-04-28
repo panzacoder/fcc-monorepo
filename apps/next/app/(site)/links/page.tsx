@@ -120,7 +120,7 @@ export default function LinkPage() {
       </section>
 
       <section className="bg-card/50 space-y-4 rounded-2xl py-16 text-center shadow-2xl">
-        <h2 className="text-4xl font-bold tracking-tight md:text-5xl">
+        <h2 className="mx-2 text-4xl font-bold tracking-tight md:text-5xl">
           Download the App Now
         </h2>
         <p className="text-lg text-gray-600 md:text-xl dark:text-gray-400">
