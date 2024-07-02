@@ -1,4 +1,7 @@
-import PtsTextInput, { PtsTextInputProps } from 'app/ui/PtsTextInput'
+import PtsTextInput, {
+  AccessoryView,
+  PtsTextInputProps
+} from 'app/ui/PtsTextInput'
 import { Typography } from 'app/ui/typography'
 import { cn } from 'app/ui/utils'
 import React from 'react'
@@ -9,6 +12,8 @@ import {
   useFormState
 } from 'react-hook-form'
 import { View } from 'react-native'
+import { Button } from '../button'
+import IconButton from '../icon-button'
 
 export type ControlledTextFieldProps<T extends FieldValues> =
   PtsTextInputProps &
@@ -50,6 +55,11 @@ export function ControlledTextField<T extends FieldValues>({
               {...fieldProps}
               {...rest}
               disabled={disabled || isSubmitting}
+              accessoryContent={
+                <AccessoryView>
+                  <IconButton icon="chevron-left" />
+                </AccessoryView>
+              }
             />
             {fieldState?.invalid && (
               <Typography className="text-destructive">

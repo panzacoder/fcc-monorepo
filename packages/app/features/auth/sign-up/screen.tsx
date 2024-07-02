@@ -35,7 +35,7 @@ const schema = addressSchema
         message: 'Password must contain a special character !@#$%^&*'
       }),
     confirmPassword: z.string().min(1, { message: 'Confirm new password' }),
-    acceptTc: z.boolean()
+    acceptTc: z.boolean().refine((value) => value)
   })
   .superRefine(({ password, confirmPassword }, ctx) => {
     if (password !== confirmPassword) {
@@ -53,7 +53,8 @@ export function SignUpScreen() {
   const [isLoading, setLoading] = useState(false)
 
   const formMethods = useForm<Schema>({
-    resolver: zodResolver(schema)
+    resolver: zodResolver(schema),
+    mode: 'onBlur'
   })
   const router = useRouter()
 
@@ -168,9 +169,13 @@ export function SignUpScreen() {
             />
 
             <AddressFields
-              onSubmitEditing={() => {
-                formMethods.setFocus('acceptTc')
-              }}
+            // onSubmitEditing={() => {
+            //   formMethods.setFocus('acceptTc')
+            // }}
+
+            // TODO: Add a prevName & nextName prop to the ControlledTextField component
+            // Use those props to set the focus on the next field when the user presses the next button
+            // activate/deactive accessoryinput for next/prev if there is a next/prev field
             />
           </View>
           <View className="flex flex-row items-center justify-center">
