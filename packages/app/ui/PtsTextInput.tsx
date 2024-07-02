@@ -1,8 +1,15 @@
 'use client'
 
-import { Text, TextInput, TextInputProps, View } from 'react-native'
+import {
+  InputAccessoryView,
+  Text,
+  TextInput,
+  TextInputProps,
+  View
+} from 'react-native'
 import { cn } from './utils'
 import React from 'react'
+import { Button } from './button'
 
 export type PtsTextInputProps = {
   keyboard?: TextInputProps['keyboardType']
@@ -12,6 +19,7 @@ export type PtsTextInputProps = {
   valid?: boolean
   textClassName?: string
   label?: string
+  accessoryContent?: React.ReactNode
 } & TextInputProps
 
 const PtsTextInput = React.forwardRef(function PtsTextInput(
@@ -30,10 +38,12 @@ const PtsTextInput = React.forwardRef(function PtsTextInput(
     placeholder,
     label = placeholder,
     value,
+    accessoryContent,
     ...rest
   }: PtsTextInputProps,
   ref: React.Ref<TextInput>
 ) {
+  const inputAccessoryViewID = `input-accessory-view-${Math.random()}`
   return (
     <View className="flex ">
       {label && (
@@ -61,11 +71,15 @@ const PtsTextInput = React.forwardRef(function PtsTextInput(
           returnKeyType={returnKeyType}
           blurOnSubmit={!onSubmitEditing}
           onSubmitEditing={onSubmitEditing}
+          inputAccessoryViewID={inputAccessoryViewID}
           onChangeText={(text) => {
             onChangeText && onChangeText(text)
           }}
           {...rest}
         />
+        <InputAccessoryView nativeID={inputAccessoryViewID}>
+          {accessoryContent}
+        </InputAccessoryView>
         <View className="absolute bottom-0 right-3 top-0 flex justify-center">
           {trailingSlot}
         </View>
@@ -73,5 +87,9 @@ const PtsTextInput = React.forwardRef(function PtsTextInput(
     </View>
   )
 })
+
+export const AccessoryView = ({ children }) => {
+  return <View className="bg-card flex flex-row justify-end">{children}</View>
+}
 
 export default PtsTextInput
