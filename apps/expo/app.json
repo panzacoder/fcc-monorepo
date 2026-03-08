@@ -7,6 +7,7 @@
     "version": "1.0.0",
     "scheme": "fcc",
     "jsEngine": "hermes",
+    "newArchEnabled": true,
     "userInterfaceStyle": "light",
     "githubUrl": "https://github.com/panzacoder/fcc-monorepo",
     "icon": "./assets/icon.png",
@@ -34,7 +35,6 @@
     },
     "plugins": [
       "expo-router",
-      "@react-native-firebase/app",
       [
         "expo-build-properties",
         {

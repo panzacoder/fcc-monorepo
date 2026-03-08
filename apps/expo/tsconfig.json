@@ -1,7 +1,20 @@
 {
-  "extends": "../../tsconfig",
+  "extends": "expo/tsconfig.base",
   "compilerOptions": {
-    "noEmit": true
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "jsxImportSource": "nativewind",
+    "jsx": "react-jsx",
+    "noEmit": true,
+    "baseUrl": ".",
+    "paths": {
+      "app/*": ["../../packages/app/*"]
+    }
   },
-  "include": ["**/*.ts", "**/*.tsx"]
+  "include": [
+    "**/*.ts",
+    "**/*.tsx",
+    "../../packages/app/react-native-override.d.ts",
+    "../../packages/app/nativewind-env.d.ts"
+  ]
 }
