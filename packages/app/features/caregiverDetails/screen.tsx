@@ -100,13 +100,11 @@ export function CaregiverDetailsScreen() {
     return true
   }
   useEffect(() => {
-    BackHandler.addEventListener('hardwareBackPress', handleBackButtonClick)
-    return () => {
-      BackHandler.removeEventListener(
-        'hardwareBackPress',
-        handleBackButtonClick
-      )
-    }
+    const backHandler = BackHandler.addEventListener(
+      'hardwareBackPress',
+      handleBackButtonClick
+    )
+    return () => backHandler.remove()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
   let titleStyle = 'font-400 w-[20%] text-[15px] text-[#1A1A1A]'

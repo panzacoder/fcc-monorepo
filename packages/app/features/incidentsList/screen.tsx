@@ -105,25 +105,23 @@ export function IncidentsListScreen() {
   }
 
   useEffect(() => {
-    BackHandler.addEventListener('hardwareBackPress', handleBackButtonClick)
-    return () => {
-      BackHandler.removeEventListener(
-        'hardwareBackPress',
-        handleBackButtonClick
-      )
-    }
+    const backHandler = BackHandler.addEventListener(
+      'hardwareBackPress',
+      handleBackButtonClick
+    )
+    return () => backHandler.remove()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   function filterEvents(formData: Schema) {
     setSelectedMonth(
       formData.monthIndex !== -1
-        ? monthsList[formData.monthIndex - 1]?.title ?? 'All'
+        ? (monthsList[formData.monthIndex - 1]?.title ?? 'All')
         : 'All'
     )
     setSelectedYear(
       formData.yearIndex !== -1
-        ? yearList[formData.yearIndex - 1]?.title ?? 'All'
+        ? (yearList[formData.yearIndex - 1]?.title ?? 'All')
         : 'All'
     )
   }

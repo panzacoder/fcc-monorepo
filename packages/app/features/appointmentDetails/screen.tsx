@@ -175,13 +175,11 @@ export function AppointmentDetailsScreen() {
   }
 
   useEffect(() => {
-    BackHandler.addEventListener('hardwareBackPress', handleBackButtonClick)
-    return () => {
-      BackHandler.removeEventListener(
-        'hardwareBackPress',
-        handleBackButtonClick
-      )
-    }
+    const backHandler = BackHandler.addEventListener(
+      'hardwareBackPress',
+      handleBackButtonClick
+    )
+    return () => backHandler.remove()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
@@ -225,7 +223,7 @@ export function AppointmentDetailsScreen() {
       if (doc.lastName) doctorFacilityName += ' ' + doc.lastName
       specialist = doc.specialist ?? ''
       phone = doc.phone
-        ? convertPhoneNumberToUsaPhoneNumberFormat(doc.phone) ?? ''
+        ? (convertPhoneNumberToUsaPhoneNumberFormat(doc.phone) ?? '')
         : ''
       email = doc.email ?? ''
       website = doc.website ?? ''
@@ -234,7 +232,7 @@ export function AppointmentDetailsScreen() {
       doctorFacilityName = fac.name ?? ''
       specialist = fac.type ?? ''
       phone = fac.phone
-        ? convertPhoneNumberToUsaPhoneNumberFormat(fac.phone) ?? ''
+        ? (convertPhoneNumberToUsaPhoneNumberFormat(fac.phone) ?? '')
         : ''
       email = fac.email ?? ''
       website = fac.website ?? ''

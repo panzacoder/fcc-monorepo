@@ -107,13 +107,11 @@ export function FacilityDetailsScreen() {
     return true
   }
   useEffect(() => {
-    BackHandler.addEventListener('hardwareBackPress', handleBackButtonClick)
-    return () => {
-      BackHandler.removeEventListener(
-        'hardwareBackPress',
-        handleBackButtonClick
-      )
-    }
+    const backHandler = BackHandler.addEventListener(
+      'hardwareBackPress',
+      handleBackButtonClick
+    )
+    return () => backHandler.remove()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 

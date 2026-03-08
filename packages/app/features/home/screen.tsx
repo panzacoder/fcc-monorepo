@@ -53,7 +53,8 @@ interface TransportRequestItem {
 }
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
-    shouldShowAlert: true,
+    shouldShowBanner: true,
+    shouldShowList: true,
     shouldPlaySound: false,
     shouldSetBadge: false
   })
@@ -277,7 +278,10 @@ export function HomeScreen() {
           notificationData: message
         }
       },
-      trigger: { seconds: 2 }
+      trigger: {
+        seconds: 2,
+        repeats: false
+      } as Notifications.TimeIntervalTriggerInput
     })
   }
 
@@ -405,12 +409,12 @@ export function HomeScreen() {
         redirect(response.notification)
       }
     )
-    BackHandler.addEventListener('hardwareBackPress', handleBackButtonClick)
+    const backHandler = BackHandler.addEventListener(
+      'hardwareBackPress',
+      handleBackButtonClick
+    )
     return () => {
-      BackHandler.removeEventListener(
-        'hardwareBackPress',
-        handleBackButtonClick
-      )
+      backHandler.remove()
       subscription.remove()
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps

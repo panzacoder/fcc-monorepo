@@ -31,7 +31,7 @@ import { formatUrl } from 'app/utils/format-url'
 import { ControlledDropdown } from 'app/ui/form-fields/controlled-dropdown'
 import type { DropdownItem } from 'app/ui/PtsDropdown'
 import { useRouter } from 'expo-router'
-import ct from 'countries-and-timezones'
+import * as ct from 'countries-and-timezones'
 import { consoleData, isEmpty } from 'app/ui/utils'
 import { logger } from 'app/utils/logger'
 import {
@@ -179,13 +179,11 @@ export function AddEditLocationScreen() {
     let countryId =
       staticData.countryList[countryIndexRef.current - 1]?.id ?? 101
     setSelectedCountryId(countryId)
-    BackHandler.addEventListener('hardwareBackPress', handleBackButtonClick)
-    return () => {
-      BackHandler.removeEventListener(
-        'hardwareBackPress',
-        handleBackButtonClick
-      )
-    }
+    const backHandler = BackHandler.addEventListener(
+      'hardwareBackPress',
+      handleBackButtonClick
+    )
+    return () => backHandler.remove()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
   const { control, handleSubmit, reset } = useForm({

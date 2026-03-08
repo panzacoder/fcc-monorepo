@@ -46,7 +46,8 @@ import { useQueryClient } from '@tanstack/react-query'
 import { AddMessageThread } from 'app/ui/addMessageThread'
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
-    shouldShowAlert: true,
+    shouldShowBanner: true,
+    shouldShowList: true,
     shouldPlaySound: false,
     shouldSetBadge: false
   })

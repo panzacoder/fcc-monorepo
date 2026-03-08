@@ -32,7 +32,8 @@ import { useQueryClient } from '@tanstack/react-query'
 import { logger } from 'app/utils/logger'
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
-    shouldShowAlert: true,
+    shouldShowBanner: true,
+    shouldShowList: true,
     shouldPlaySound: false,
     shouldSetBadge: false
   })

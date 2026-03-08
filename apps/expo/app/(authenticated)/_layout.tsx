@@ -14,14 +14,9 @@ export default function Root() {
             <View className="bg-muted absolute -top-[18%] h-[35%] w-[120%] self-center rounded-b-full" />
             <Tabs
               tabBar={MyTabBar}
-              sceneContainerStyle={{
-                backgroundColor: 'transparent'
-              }}
               screenOptions={{
-                //we hide header from here and will show where Tab Bar Menu is required
-                // header: TabsHeader,
-                // tabBarShowLabel: false
-                headerShown: false
+                headerShown: false,
+                sceneStyle: { backgroundColor: 'transparent' }
               }}
             >
               <Tabs.Screen

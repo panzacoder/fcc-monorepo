@@ -32,10 +32,7 @@ export function ManagedSwitch({
         animate={{
           translateX: value ? 0 : 80
         }}
-        transition={{
-          type: 'timing',
-          duration: 200
-        }}
+        transition={{ type: 'timing', duration: 200 } as any}
       />
       <TouchableOpacity
         onPress={() => {

@@ -180,13 +180,11 @@ export function AppointmentsListScreen() {
   }
 
   useEffect(() => {
-    BackHandler.addEventListener('hardwareBackPress', handleBackButtonClick)
-    return () => {
-      BackHandler.removeEventListener(
-        'hardwareBackPress',
-        handleBackButtonClick
-      )
-    }
+    const backHandler = BackHandler.addEventListener(
+      'hardwareBackPress',
+      handleBackButtonClick
+    )
+    return () => backHandler.remove()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
@@ -244,24 +242,24 @@ export function AppointmentsListScreen() {
   function filterAppointment(formData: Schema) {
     setSelectedMonth(
       formData.monthIndex !== -1
-        ? monthsList[formData.monthIndex - 1]?.title ?? 'All'
+        ? (monthsList[formData.monthIndex - 1]?.title ?? 'All')
         : 'All'
     )
     setSelectedYear(
       formData.yearIndex !== -1
-        ? yearList[formData.yearIndex - 1]?.title ?? 'All'
+        ? (yearList[formData.yearIndex - 1]?.title ?? 'All')
         : 'All'
     )
     setDoctorId(
       formData.doctorFacilityIndex !== 1 && formData.doctorFacilityIndex !== -1
-        ? doctorFacilityListFull[formData.doctorFacilityIndex - 1]?.doctorId ??
-            'All'
+        ? (doctorFacilityListFull[formData.doctorFacilityIndex - 1]?.doctorId ??
+            'All')
         : 'All'
     )
     setFacilityId(
       formData.doctorFacilityIndex !== 1 && formData.doctorFacilityIndex !== -1
-        ? doctorFacilityListFull[formData.doctorFacilityIndex - 1]
-            ?.facilityId ?? 'All'
+        ? (doctorFacilityListFull[formData.doctorFacilityIndex - 1]
+            ?.facilityId ?? 'All')
         : 'All'
     )
   }
