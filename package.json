@@ -1,12 +1,8 @@
 {
   "name": "fcc-monorepo",
   "private": true,
-  "workspaces": [
-    "apps/*",
-    "packages/*"
-  ],
   "devDependencies": {
-    "@types/react": "^18.2.67",
+    "@types/react": "^19.2.0",
     "@types/react-native-calendar-picker": "^8",
     "@types/react-native__assets": "^1",
     "@typescript-eslint/eslint-plugin": "^8.56.0",
@@ -19,29 +15,20 @@
     "typescript": "^5.4.3"
   },
   "scripts": {
-    "native": "yarn workspace expo-app start",
-    "web": "yarn workspace next-app next",
-    "web:build": "yarn workspace next-app build",
-    "web:sb": "yarn workspace next-app storybook",
-    "web:sb:build": "yarn workspace next-app build-storybook",
+    "native": "pnpm --filter expo-app start",
+    "web": "pnpm --filter next-app next",
+    "web:build": "pnpm --filter next-app build",
+    "web:sb": "pnpm --filter next-app storybook",
+    "web:sb:build": "pnpm --filter next-app build-storybook",
     "format": "prettier --write .",
     "chromatic": "npx chromatic --project-token=chpt_0d90c7462008c0a --build-script-name=web:sb:build"
   },
-  "resolutions": {
-    "@react-native/assets-registry@npm:0.73.1": "patch:@react-native/assets-registry@npm%3A0.73.1#~/.yarn/patches/@react-native-assets-registry-npm-0.73.1-6ddee188d1.patch",
-    "@react-native/assets-registry@npm:~0.73.1": "patch:@react-native/assets-registry@npm%3A0.73.1#~/.yarn/patches/@react-native-assets-registry-npm-0.73.1-6ddee188d1.patch"
-  },
-  "nohoist": [
-    "**/expo-router",
-    "**/expo-router/**"
-  ],
-  "packageManager": "yarn@4.1.1",
-  "version": "1.0",
   "dependencies": {
     "@react-native-async-storage/async-storage": "^1.23.1",
     "react-native-blob-util": "^0.19.9",
     "react-native-calendar-picker": "^8.0.2",
     "react-native-calendars": "^1.1304.1",
     "react-native-iap": "12.15.1"
-  }
+  },
+  "version": "1.0"
 }

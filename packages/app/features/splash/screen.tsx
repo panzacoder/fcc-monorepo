@@ -8,16 +8,13 @@ import { useRouter } from 'expo-router'
 import { useEffect, useCallback, useState, useRef } from 'react'
 import { useLogin } from 'app/data/auth'
 import type { LoginResponse } from 'app/data/auth'
-import type { FirebaseMessagingTypes } from '@react-native-firebase/messaging'
 import { ApiError } from 'app/data/base'
 import { getCredentials } from 'app/utils/secure-storage'
 import { useStore } from 'app/store'
 import { formatUrl } from 'app/utils/format-url'
 import PtsLoader from 'app/ui/PtsLoader'
-import messaging from '@react-native-firebase/messaging'
 export function SplashScreen() {
-  const notificationDataRef =
-    useRef<FirebaseMessagingTypes.RemoteMessage | null>(null)
+  const notificationDataRef = useRef<any | null>(null)
   const {
     setHeader,
     setUserProfile,
@@ -45,30 +42,9 @@ export function SplashScreen() {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
-  const getNotificationData = useCallback(async () => {
-    try {
-      await messaging()
-        .getInitialNotification()
-        .then((notification) => {
-          if (notification) {
-            notificationDataRef.current = notification
-          }
-        })
-
-      await messaging().onNotificationOpenedApp((remoteMessage) => {
-        if (remoteMessage) {
-          notificationDataRef.current = remoteMessage
-        }
-      })
-      getUsernamePassword()
-    } catch (e: unknown) {
-      getUsernamePassword()
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
-
+  // TODO: replace with expo-notifications for initial/background notification handling
   useEffect(() => {
-    getNotificationData()
+    getUsernamePassword()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
   async function navigateToNotification() {

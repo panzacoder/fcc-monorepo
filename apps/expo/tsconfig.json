@@ -3,8 +3,7 @@
   "compilerOptions": {
     "strict": true,
     "noUncheckedIndexedAccess": true,
-    "jsxImportSource": "nativewind",
-    "jsx": "react-jsx",
+    "jsx": "preserve",
     "noEmit": true,
     "baseUrl": ".",
     "paths": {
@@ -14,7 +13,7 @@
   "include": [
     "**/*.ts",
     "**/*.tsx",
-    "../../packages/app/react-native-override.d.ts",
-    "../../packages/app/nativewind-env.d.ts"
+    ".expo/types/**/*.ts",
+    "nativewind-env.d.ts"
   ]
 }

@@ -2,17 +2,10 @@
   "compilerOptions": {
     "strict": true,
     "noUncheckedIndexedAccess": true,
-    "allowJs": true,
-    "esModuleInterop": true,
-    "jsx": "react-jsx",
-    "jsxImportSource": "nativewind",
-    "lib": ["DOM", "ESNext"],
+    "jsx": "preserve",
+    "target": "ESNext",
     "module": "preserve",
-    "moduleDetection": "force",
     "moduleResolution": "bundler",
-    "noEmit": true,
-    "resolveJsonModule": true,
-    "skipLibCheck": true,
-    "target": "ESNext"
+    "skipLibCheck": true
   }
 }

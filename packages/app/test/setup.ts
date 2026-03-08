@@ -18,14 +18,6 @@ vi.mock('expo-router', () => ({
   useLocalSearchParams: () => ({})
 }))
 
-// --- @react-native-firebase/messaging mock ---
-vi.mock('@react-native-firebase/messaging', () => ({
-  default: () => ({
-    getInitialNotification: vi.fn().mockResolvedValue(null),
-    onNotificationOpenedApp: vi.fn()
-  })
-}))
-
 // --- expo-device mock ---
 vi.mock('expo-device', () => ({
   osBuildId: 'test-build',

@@ -11,8 +11,6 @@ import {
 } from 'react-native'
 import { SafeAreaView } from 'app/ui/safe-area-view'
 import PtsLoader from 'app/ui/PtsLoader'
-import messaging from '@react-native-firebase/messaging'
-import type { FirebaseMessagingTypes } from '@react-native-firebase/messaging'
 import PtsBackHeader from 'app/ui/PtsBackHeader'
 import * as Notifications from 'expo-notifications'
 import PtsNameInitials from 'app/ui/PtsNameInitials'
@@ -239,28 +237,15 @@ export function NoteMessageScreen() {
     medicalDeviceNoteData
   ])
 
+  // TODO: replace with expo-notifications for real-time message handling
   const handleFcmMessage = useCallback(async () => {
-    try {
-      Notifications.setNotificationHandler(null)
-      await messaging().setBackgroundMessageHandler(
-        async (message: FirebaseMessagingTypes.RemoteMessage) => {
-          updateMessageList(message)
-        }
-      )
-      await messaging().onMessage(
-        (message: FirebaseMessagingTypes.RemoteMessage) => {
-          updateMessageList(message)
-        }
-      )
-    } catch (e: unknown) {}
+    Notifications.setNotificationHandler(null)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
   const messageListFromStore = useAppSelector(
     (state) => state.messageList.messageList
   )
-  async function updateMessageList(
-    message: FirebaseMessagingTypes.RemoteMessage
-  ) {
+  async function updateMessageList(message: any) {
     let messageList: Message[] = messageListFromStore as unknown as Message[]
     let messeageContent = message.data ? message.data : {}
     let messageObject: Message = {

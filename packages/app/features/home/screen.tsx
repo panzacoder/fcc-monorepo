@@ -18,7 +18,6 @@ import { useAppSelector } from 'app/store'
 import { useStore } from 'app/store'
 import { ControlledTextField } from 'app/ui/form-fields/controlled-field'
 import { formatUrl } from 'app/utils/format-url'
-import messaging from '@react-native-firebase/messaging'
 import { CardView } from 'app/ui/cardViews'
 import { Feather } from 'app/ui/icons'
 import { useForm } from 'react-hook-form'
@@ -193,17 +192,8 @@ export function HomeScreen() {
     BackHandler.exitApp()
     return true
   }
-  const getFcmToken = async () => {
-    try {
-      const fcmToken = await messaging().getToken()
-      if (fcmToken) {
-        logger.debug('Your Firebase Token is:', fcmToken)
-        updateFcmToken(fcmToken)
-      } else {
-        logger.debug('Failed', 'No Token Recived')
-      }
-    } catch (e: unknown) {}
-  }
+  // TODO: replace with expo-notifications push token retrieval
+  const getFcmToken = async () => {}
   async function updateFcmToken(fcmToken: string) {
     updateFcmTokenMutation.mutate(
       {
@@ -218,27 +208,10 @@ export function HomeScreen() {
       }
     )
   }
-  const handleFcmMessage = useCallback(async () => {
-    try {
-      await messaging().setBackgroundMessageHandler(async (message) => {
-        schedulePushNotification(message as unknown as Record<string, unknown>)
-      })
-      await messaging().onMessage((message) => {
-        schedulePushNotification(message as unknown as Record<string, unknown>)
-      })
-    } catch (e: unknown) {}
-  }, [])
+  // TODO: replace with expo-notifications for real-time message handling
+  const handleFcmMessage = useCallback(async () => {}, [])
+  // TODO: replace with expo-notifications permission request
   const getToken = useCallback(async () => {
-    try {
-      const authStatus = await messaging().requestPermission()
-      const enabled =
-        authStatus === messaging.AuthorizationStatus.AUTHORIZED ||
-        authStatus === messaging.AuthorizationStatus.PROVISIONAL
-      if (enabled) {
-        getFcmToken()
-        logger.debug('Authorization status:', authStatus)
-      }
-    } catch (e: unknown) {}
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
   async function registerForPushNotificationsAsync() {

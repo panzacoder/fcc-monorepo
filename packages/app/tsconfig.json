@@ -11,7 +11,6 @@
   "include": [
     "data/types.d.ts",
     "nativewind-env.d.ts",
-    "react-native-override.d.ts",
     "rnw-overrides.d.ts",
     "**/*.ts",
     "**/*.tsx"
